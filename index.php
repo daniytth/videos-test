@@ -4,6 +4,8 @@ $cssFile = "Szavazas-2026.css";
 include 'header.php';
 ?>
 
+
+
 <div class="container">
     <h1 class="title">2026-os Videós és VTuber Gála</h1>
     <div class="divider"></div>
@@ -40,7 +42,15 @@ function checkStartForm() {
         startLink.classList.add("disabled");
     }
 }
+addEventListener("fetch", function ($event) {
+    $event->respondWith(handleRequest($event->request));
+});
 
+function handleRequest($request) {
+    return new Response("PHP Worker hello world", [
+        "headers" => [ "content-type" => "text/plain" ]
+    ]);
+}
 nameInput.addEventListener("input", checkStartForm);
 sourceInput.addEventListener("input", checkStartForm);
 
